@@ -16,7 +16,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;z-
 .stage{min-height:100svh;padding:105px 22px 50px;display:none;align-items:center;justify-content:center;position:relative;isolation:isolate}.stage.active{display:flex;animation:appear .55s ease both}@keyframes appear{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .stage:before{content:"";position:absolute;inset:66px 0 0;z-index:-1;}
 .sheet{width:min(920px,100%);position:relative;background:var(--cream);padding:clamp(27px,5vw,64px);box-shadow:0 25px 80px #071b15a8;border:1px solid #d5b45e;outline:1px solid #d5b45e;outline-offset:7px}
-.sheet:before,.sheet:after{content:"✦";position:absolute;color:#b42d29;font-size:22px}.sheet:before{top:13px;left:17px}.sheet:after{bottom:13px;right:17px}
+.sheet:before,.sheet:after{content:" ";position:absolute;color:#b42d29;font-size:22px}.sheet:before{top:13px;left:17px}.sheet:after{bottom:13px;right:17px}
 .eyebrow{font:600 12px Oswald,sans-serif;letter-spacing:4px;text-transform:uppercase;color:var(--red);margin-bottom:13px}
 h1,h2,h3,.display,.btn,.stamp{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;font-weight:600}
 h1{font-size:clamp(48px,9vw,105px);line-height:.94;margin:10px 0 20px;letter-spacing:-2px;color:var(--cream);text-shadow:5px 5px 0 var(--red2)}
@@ -51,7 +51,7 @@ p{line-height:1.7}.lead{font-size:clamp(17px,2vw,21px);line-height:1.65;max-widt
 .rsvp-actions{display:flex;gap:16px;justify-content:center;align-items:center;flex-wrap:wrap;position:relative;min-height:72px}
 #noAttend{position:relative;transition:left .12s ease,top .12s ease}
 .santa-arena{margin:25px auto 5px;max-width:560px;background:linear-gradient(#e8e0c9,#d7c99f);padding:20px 15px 18px;border:3px solid #b99a55;position:relative}
-.santa-hit{border:0; width: 500px; height: 350px; background: url(ded.png);background-size: cover; cursor:pointer;padding:0;display:block;margin:0 auto;transform-origin:50% 85%;}
+.santa-hit{border:0; width: 90%; height: 350px; background: url(ded.png);background-size: cover; background-position: center; cursor:pointer;padding:0;display:block;margin:0 auto;transform-origin:50% 85%;}
 .santa-hit img{height:clamp(220px,38vw,330px);width:auto;max-width:90%;object-fit:contain;display:block;filter:drop-shadow(0 8px 5px #55432b55);pointer-events:none}
 .santa-hit.kicked{animation:santaKick .42s ease}
 @keyframes santaKick{0%{transform:translateX(0) rotate(0)}18%{transform:translateX(-17px) rotate(-9deg)}38%{transform:translateX(16px) rotate(8deg)}58%{transform:translateX(-10px) rotate(-5deg)}78%{transform:translateX(6px) rotate(3deg)}100%{transform:translateX(0) rotate(0)}}
@@ -66,14 +66,133 @@ body{
     background: url(bg.jpg) no-repeat center center fixed;
 }
 .crystal{
-    background: url(/Глянцевый\ мандарин\ с\ каплями\ на\ листе.png) no-repeat center center;
+    background: url(mand.png) no-repeat center center;
     background-size: contain;
 }
+
+/* МОБИЛЬНАЯ АДАПТАЦИЯ */
+@media (max-width: 680px) {
+  html, body { width: 100%; min-width: 0; overflow-x: hidden; }
+  body { background-attachment: scroll; background-position: center top; }
+  .topbar {
+    height: 56px;
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .brand {
+    max-width: 68%;
+    font-size: 12px;
+    line-height: 1.15;
+    letter-spacing: 1px;
+  }
+  .counter { font-size: 10px; letter-spacing: .8px; white-space: nowrap; }
+  .progress { top: 55px; height: 3px; }
+  .stage {
+    min-height: 100svh;
+    padding: 82px 13px 28px;
+    align-items: flex-start;
+  }
+  .stage.active { animation-duration: .3s; }
+  .stage:before { inset: 56px 0 0; }
+  .sheet {
+    width: 100%;
+    max-width: 100%;
+    padding: 27px 18px 22px;
+    outline-offset: 3px;
+    box-shadow: 0 12px 35px #071b157a;
+  }
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 2px;
+    line-height: 1.45;
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-size: clamp(43px, 13vw, 66px);
+    line-height: .98;
+    letter-spacing: -1px;
+    margin: 12px 0 16px;
+  }
+  h2 { font-size: clamp(30px, 9vw, 43px); line-height: 1.02; }
+  h3 { font-size: 21px; }
+  p { line-height: 1.55; }
+  .lead { font-size: 16px; line-height: 1.55; }
+  .hero {
+    width: 100%;
+    padding: 34px 18px 30px;
+    margin: 5px 0 10px;
+  }
+  .hero:before { outline-offset: 4px; }
+  .hero .seal { width: 68px; height: 68px; font-size: 30px; margin-bottom: 20px; }
+  .hero p { font-size: 16px; line-height: 1.55; margin: 16px auto; }
+  .hero .display { font-size: 23px !important; }
+  .hero p[style*="letter-spacing"] { font-size: 11px !important; letter-spacing: 1.5px !important; }
+  .btn {
+    min-height: 48px;
+    max-width: 100%;
+    padding: 13px 17px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    white-space: normal;
+    touch-action: manipulation;
+  }
+  .actions { gap: 10px; margin-top: 20px; }
+  .actions .btn { flex: 1 1 100%; }
+  .nav {
+    gap: 9px;
+    margin-top: 24px;
+    padding-top: 15px;
+  }
+  .nav .btn { flex: 1 1 0; min-width: 0; padding: 12px 8px; font-size: 12px; }
+  .info-grid { grid-template-columns: 1fr; gap: 9px; margin: 18px 0; }
+  .info { padding: 16px 12px; }
+  .info b { font-size: 24px; }
+  .address { padding: 15px; }
+  .address strong { font-size: clamp(25px, 8vw, 34px); overflow-wrap: anywhere; }
+  .tree-layout, .wheelrow { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .tree-frame { height: min(72vw, 340px); min-height: 240px; }
+  .tree-img { max-height: 96%; }
+  .palette { gap: 12px; justify-content: center; }
+  .swatch { width: 42px; height: 42px; }
+  .wheelrow { justify-items: center; }
+  .wheelrow > div { width: 100%; min-width: 0; }
+  .wheel { width: min(76vw, 290px); margin: 0 auto; border-width: 7px; }
+  .mission { padding: 17px; min-height: 110px; }
+  .ticket { padding: 27px 15px; border-width: 5px; }
+  .ticket .serial { font-size: clamp(27px, 9vw, 38px); letter-spacing: 2px; overflow-wrap: anywhere; }
+  .clock { gap: 8px; margin: 20px 0; }
+  .unit { flex: 1 1 calc(50% - 8px); min-width: 0; padding: 13px 8px; }
+  .unit b { font-size: 32px; }
+  .unit span { font-size: 10px; letter-spacing: 1px; }
+  .rsvp { padding: 18px 12px; margin-top: 20px; }
+  .rsvp-actions { gap: 12px; min-height: 90px; }
+  .rsvp-actions .btn { flex: 1 1 100%; }
+  .santa-arena { padding: 12px 8px; margin: 18px auto 5px; }
+  .santa-hit { width: 100%; height: min(82vw, 320px); }
+  .santa-hit img { height: min(76vw, 290px); max-width: 96%; }
+  .santa-counter { font-size: 17px; letter-spacing: 1px; }
+  .result { font-size: 18px; line-height: 1.4; }
+  .question { padding: 15px; margin: 17px 0; }
+  .option { font-size: 15px; padding: 13px; }
+  .small { line-height: 1.45; }
+}
+@media (max-width: 380px) {
+  .topbar { padding: 0 9px; }
+  .brand { font-size: 10px; letter-spacing: .7px; }
+  .counter { font-size: 9px; }
+  .sheet { padding-left: 14px; padding-right: 14px; }
+  .nav .btn { font-size: 11px; padding-left: 5px; padding-right: 5px; }
+  .hero { padding-left: 14px; padding-right: 14px; }
+}
+@media (max-height: 560px) and (max-width: 680px) {
+  .stage { align-items: flex-start; }
+}
+
 </style>
 </head>
 <body>
 <canvas id="snow"></canvas>
-<div class="topbar"><div class="brand">✦ <span>Союз</span> новогоднего настроения</div><div class="counter" id="counter">СТРАНИЦА 01 / 08</div></div><div class="progress"><i id="progress"></i></div>
+<div class="topbar"><div class="brand"><span>Союз</span> новогоднего настроения</div><div class="counter" id="counter">СТРАНИЦА 01 / 08</div></div><div class="progress"><i id="progress"></i></div>
 
 <section class="stage active" id="s0"><div class="hero">
 <div class="seal">✦</div><div class="eyebrow">Главное праздничное управление · извещение № 26/12</div>
@@ -100,7 +219,7 @@ body{
 
 <section class="stage" id="s7"><div class="sheet"><div class="eyebrow">Пункт седьмой · документ строгой праздничной отчётности</div><h2>Ваш билет</h2><p class="lead">Сохраните этот документ. Он подтверждает ваше право присутствовать на главном торжестве декабря.</p><div class="ticket"><div class="eyebrow" style="color:var(--gold)">Союз новогоднего настроения представляет</div><h3>БИЛЕТ НА КОРПОРАТИВ</h3><div class="serial">№ 26—1226</div><p>ВЛАДЕЛЕЦ: <b>ПОЧЁТНЫЙ ТОВАРИЩ</b></p><p>ДАТА: <b>26 ДЕКАБРЯ 2026</b></p><p>ВРЕМЯ: <b>17:00</b></p><p>АДРЕС: <b>ГОРНЯКОВ, 12</b></p><div class="eyebrow" style="color:var(--gold);margin-top:18px">Действителен при наличии хорошего настроения</div></div><div class="actions"></button></div><div class="nav"><button class="btn back" onclick="go(6)">← НАЗАД</button><button class="btn" onclick="go(8)">ДАЛЬШЕ</button></div></div></section>
 
-<section class="stage" id="s8"><div class="sheet center"><div class="stamp">Праздник утверждён</div><div class="eyebrow" style="margin-top:28px">Финальное извещение · до встречи, товарищи!</div><h2>Часы пошли!</h2><p class="lead" style="margin:0 auto">До встречи за праздничным столом осталось совсем немного. Готовьте улыбки, нарядное настроение и боевой дух!</p><div class="clock"><div class="unit"><b id="days">00</b><span>Дней</span></div><div class="unit"><b id="hours">00</b><span>Часов</span></div><div class="unit"><b id="minutes">00</b><span>Минут</span></div><div class="unit"><b id="seconds">00</b><span>Секунд</span></div></div><div class="redline" style="margin:20px auto"></div><h3 style="font-size:32px">ЖДЁМ ВАС, ТОВАРИЩИ!</h3><p>26 декабря · 17:00 · Горняков, 12</p><div style="font-size:35px;color:var(--red)">✦ ❄ ✦ ❄ ✦</div></div></section>
+<section class="stage" id="s8"><div class="sheet center"><div class="stamp">Праздник утверждён</div><div class="eyebrow" style="margin-top:28px">Финальное извещение · до встречи, товарищи!</div><h2>Часы пошли!</h2><p class="lead" style="margin:0 auto">До встречи за праздничным столом осталось совсем немного. Готовьте улыбки, нарядное настроение и боевой дух!</p><div class="clock"><div class="unit"><b id="days">00</b><span>Дней</span></div><div class="unit"><b id="hours">00</b><span>Часов</span></div><div class="unit"><b id="minutes">00</b><span>Минут</span></div><div class="unit"><b id="seconds">00</b><span>Секунд</span></div></div><div class="redline" style="margin:20px auto"></div><h3 style="font-size:32px">ЖДЁМ ВАС, ТОВАРИЩИ!</h3><p>26 декабря · 17:00 · Горняков, 12</p><div style="font-size:35px;color:var(--red)">  ❄   ❄  </div></div></section>
 
 
 
