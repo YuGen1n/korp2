@@ -89,14 +89,13 @@ body{
   .progress { top: 55px; height: 3px; }
   .stage {
     min-height: 100svh;
-    padding: 82px 13px 28px;
+    padding: 82px 18px 28px;
     align-items: flex-start;
   }
-  .stage.active { animation-duration: .3s; }
   .stage:before { inset: 56px 0 0; }
   .sheet {
-    width: 100%;
-    max-width: 100%;
+    width: min(920px, 100%);
+    max-width: none;
     padding: 27px 18px 22px;
     outline-offset: 3px;
     box-shadow: 0 12px 35px #071b157a;
